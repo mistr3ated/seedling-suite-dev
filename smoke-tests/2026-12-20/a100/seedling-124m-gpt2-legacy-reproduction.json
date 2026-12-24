@@ -1,0 +1,108 @@
+{
+ "protocol": "seedling-124m-gpt2-legacy-reproduction",
+ "folder": "gpt2/code",
+ "kind": "legacy-reproduction",
+ "architecture": "gpt2",
+ "size": "124M",
+ "seeds": {
+  "init_seed": 1974,
+  "data_seed": 1974,
+  "train_seed": 1974,
+  "sample_seed": 1974
+ },
+ "params_total": 124475904,
+ "params_active": 124475904,
+ "micro_batch": 16,
+ "steps_checked": 250,
+ "checks": {
+  "weights": {
+   "repeat_identical": true,
+   "params": 124475904,
+   "archived_max_diff": 0.0
+  },
+  "main": {
+   "returncode": 0,
+   "seconds": 456.3,
+   "peak_gpu_mib": 17109,
+   "oom": false,
+   "steps_run": 250,
+   "tokens_per_s_median": 160910,
+   "loss_first10": 10.1533,
+   "loss_last10": 5.9036,
+   "all_finite": true,
+   "run_json_seeds": {
+    "init_seed": 1974,
+    "data_seed": 1974,
+    "train_seed": 1974,
+    "sample_seed": 1974,
+    "schedule": "legacy"
+   },
+   "kept_steps": [
+    0,
+    39,
+    115
+   ],
+   "kept_kinds": {
+    "0": "primary",
+    "39": "primary",
+    "115": "primary"
+   },
+   "kept_match_plan": true,
+   "kept_dtypes_ok": true,
+   "vs_original": {
+    "max_abs_diff": 0.04057,
+    "first_step_diff_over_1e-4": 48,
+    "step1": [
+     11.00264,
+     11.00264
+    ],
+    "step250": [
+     5.87625,
+     5.89078
+    ]
+   }
+  },
+  "load": {
+   "step": 39,
+   "kind": "primary",
+   "ok": true,
+   "text": "RESULT ' another to the Im the you the macro'",
+   "error": ""
+  },
+  "repeat": {
+   "returncode": 0,
+   "seconds": 79.7,
+   "peak_gpu_mib": 17069,
+   "oom": false,
+   "max_abs_diff_vs_main_1_40": 3e-05,
+   "identical": false
+  },
+  "resume": {
+   "returncode": [
+    0,
+    0
+   ],
+   "last_step": 40,
+   "resumed": true,
+   "max_abs_diff_vs_repeat_21_40": 5e-05,
+   "identical_21_40": false
+  }
+ },
+ "environment": {
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_memory_gb": 85,
+  "torch": "2.8.0+cu129",
+  "cuda": "12.9",
+  "python": "3.12.3",
+  "price_per_hour": 2.22,
+  "train_bin": "80002429560:f1c524cd81419e70f80c9fab8b74684c",
+  "train_bin_matches_original": true
+ },
+ "check_minutes": 10.6,
+ "projected_full_run": {
+  "hours": 34.5,
+  "days": 1.4,
+  "cost_usd": 77,
+  "gpu": "NVIDIA A100-SXM4-80GB"
+ }
+}

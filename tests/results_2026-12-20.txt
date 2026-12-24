@@ -1,0 +1,10 @@
+........................................................................ [ 37%]
+........................................................................ [ 75%]
+..............................................                           [100%]
+190 passed, 4 deselected in 1999.32s (0:33:19)
+# slow (350M real size):
+....                                                                     [100%]
+4 passed, 25 deselected in 52.49s
+
+# After renaming run folders to seedling-<size>-<model>-seed<seed> (20 Dec 2026): python -m pytest tests/test_run_folders.py
+51 passed in 1307.85s

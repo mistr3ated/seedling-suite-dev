@@ -1,0 +1,110 @@
+{
+ "protocol": "seedling-760m-mamba-seed1974",
+ "folder": "mamba/seedling-760m-mamba-seed1974",
+ "kind": "scaled",
+ "architecture": "mamba",
+ "size": "760M",
+ "seeds": {
+  "init_seed": 1974,
+  "data_seed": 1974,
+  "train_seed": 1974,
+  "sample_seed": 1974
+ },
+ "params_total": 765541744,
+ "params_active": 765541744,
+ "micro_batch": 8,
+ "steps_checked": 100,
+ "checks": {
+  "weights": {
+   "repeat_identical": true,
+   "params": 765541744,
+   "mamba_fast_kernel": true
+  },
+  "main": {
+   "returncode": 0,
+   "seconds": 904.9,
+   "peak_gpu_mib": 41945,
+   "oom": false,
+   "steps_run": 100,
+   "tokens_per_s_median": 38281,
+   "loss_first10": 10.3207,
+   "loss_last10": 6.489,
+   "all_finite": true,
+   "run_json_seeds": {
+    "init_seed": 1974,
+    "data_seed": 1974,
+    "train_seed": 1974,
+    "sample_seed": 1974,
+    "schedule": "dense"
+   },
+   "kept_steps": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    39,
+    64,
+    96
+   ],
+   "kept_kinds": {
+    "0": "primary",
+    "1": "dense",
+    "2": "dense",
+    "4": "dense",
+    "8": "dense",
+    "16": "dense",
+    "32": "dense",
+    "39": "primary",
+    "64": "dense",
+    "96": "dense"
+   },
+   "kept_match_plan": true,
+   "kept_dtypes_ok": true
+  },
+  "load": {
+   "step": 64,
+   "kind": "dense",
+   "ok": true,
+   "text": "RESULT \"'s by the stopped and that our State\"",
+   "error": ""
+  },
+  "repeat": {
+   "returncode": 0,
+   "seconds": 423.0,
+   "peak_gpu_mib": 41427,
+   "oom": false,
+   "max_abs_diff_vs_main_1_40": 0.00016,
+   "identical": false
+  },
+  "resume": {
+   "returncode": [
+    0,
+    0
+   ],
+   "last_step": 40,
+   "resumed": true,
+   "max_abs_diff_vs_repeat_21_40": 0.00268,
+   "identical_21_40": false
+  }
+ },
+ "environment": {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_memory_gb": 85,
+  "torch": "2.8.0+cu129",
+  "cuda": "12.9",
+  "python": "3.12.3",
+  "price_per_hour": 4.42,
+  "train_bin": "80002429560:f1c524cd81419e70f80c9fab8b74684c",
+  "train_bin_matches_original": true
+ },
+ "check_minutes": 31.5,
+ "projected_full_run": {
+  "hours": 108.8,
+  "days": 4.5,
+  "cost_usd": 481,
+  "gpu": "NVIDIA H100 80GB HBM3"
+ }
+}

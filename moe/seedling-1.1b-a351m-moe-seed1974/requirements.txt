@@ -1,0 +1,8 @@
+torch>=2.3
+numpy
+tokenizers<1   # 1.0 dropped ByteLevelBPETokenizer
+huggingface_hub
+pyarrow
+tqdm
+matplotlib
+safetensors

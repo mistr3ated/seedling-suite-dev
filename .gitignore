@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+# never commit data, checkpoints, runs or keys
+*.bin
+*.pt
+*.npz
+*.npy
+runs/
+run/
+.keys/
+hf_token
+*_key
+*_key.pub
+.git.nosync/

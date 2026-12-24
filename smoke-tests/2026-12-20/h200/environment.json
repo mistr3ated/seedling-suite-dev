@@ -1,0 +1,10 @@
+{
+ "gpu": "NVIDIA H200",
+ "gpu_memory_gb": 150,
+ "torch": "2.8.0+cu129",
+ "cuda": "12.9",
+ "python": "3.12.3",
+ "price_per_hour": 5.33,
+ "train_bin": "80002429560:f1c524cd81419e70f80c9fab8b74684c",
+ "train_bin_matches_original": true
+}
