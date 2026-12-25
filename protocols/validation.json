@@ -14,7 +14,7 @@
     "init_seed changes only the starting weights: same data loader state at every check, same data seed",
     "data_seed, train_seed and sample_seed each change only their own part (smoke runs, all 5 architectures)",
     "gpt2 init_seed 2012 builds exactly the weights of the gpt2-seed2012 reference implementation",
-    "the dense 124M schedule is step 0, steps 1, 2, 4 ... 128, every 10M to 100M, every 25M to 500M, every 50M to 1B and every 500M to 20B (83 saves), and contains the original 11",
+    "the dense 124M schedule is step 0, steps 1, 2, 4 ... 128, every 10M to 100M, every 25M to 500M, every 50M to 1B, every 250M to 3B and every 500M to 20B (87 saves), and contains the original 11",
     "dense copies save and load (float32 at 124M); resume refuses a changed seed or schedule"
    ]
   },
@@ -37,6 +37,11 @@
     "on the GPU, install mamba_ssm v2.2.6 (state-spaces/mamba, Apache-2.0) for its Triton SSD kernel; without it, training runs on the slower plain-PyTorch ssd()"
    ]
   },
+  "seedling-124m-mamba-seed2015": {
+   "requirements": [
+    "on the GPU, install mamba_ssm v2.2.6 (state-spaces/mamba, Apache-2.0) for its Triton SSD kernel; without it, training runs on the slower plain-PyTorch ssd()"
+   ]
+  },
   "seedling-350m-mamba-seed1974": {
    "requirements": [
     "on the GPU, install mamba_ssm v2.2.6 (state-spaces/mamba, Apache-2.0) for its Triton SSD kernel; without it, training runs on the slower plain-PyTorch ssd()"
@@ -53,6 +58,11 @@
    ]
   },
   "seedling-124m-mamba-legacy-reproduction": {
+   "requirements": [
+    "on the GPU, install mamba_ssm v2.2.6 (state-spaces/mamba, Apache-2.0) for its Triton SSD kernel; without it, training runs on the slower plain-PyTorch ssd()"
+   ]
+  },
+  "seedling-124m-mamba-seed2026": {
    "requirements": [
     "on the GPU, install mamba_ssm v2.2.6 (state-spaces/mamba, Apache-2.0) for its Triton SSD kernel; without it, training runs on the slower plain-PyTorch ssd()"
    ]

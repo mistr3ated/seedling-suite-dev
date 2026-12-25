@@ -20,11 +20,11 @@ SAME = ("forward_pass.py", "generation.py", "optimization.py", "tokenization.py"
 
 
 def test_every_protocol_has_its_folder():
-    assert len(RUNS) == 20
+    assert len(RUNS) == 30
     folders = sorted(r["folder"] for r in RUNS)
-    assert len(set(folders)) == 20
+    assert len(set(folders)) == 30
     assert all(f.split("/")[1] == r["name"] and r["name"].startswith("seedling-") for f, r in zip(folders, sorted(RUNS, key=lambda r: r["folder"])))
-    assert sum(f.endswith("-seed2012") and "124m" in f for f in folders) == 5
+    assert sum(f.endswith(("-seed2012", "-seed2015", "-seed2026")) and "124m" in f for f in folders) == 15
     assert sum(f.endswith("-seed1974") for f in folders) == 15
 
 

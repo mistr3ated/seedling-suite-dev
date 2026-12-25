@@ -47,17 +47,18 @@ def test_legacy_matches_kept_files(arch):
 
 
 def test_dense_124m_schedule():
-    """Step 0, steps 1 ... 128, every 10M to 100M, every 25M to 500M, every 50M to 1B, every 500M to 20B,
-    with the original 7B and 15B copies at their exact budget steps: 83 saves."""
+    """Step 0, steps 1 ... 128, every 10M to 100M, every 25M to 500M, every 50M to 1B, every 250M to 3B,
+    every 500M to 20B, with the original 7B and 15B copies at their exact budget steps: 87 saves."""
     m = 1_000_000
     tokens = ([k * m for k in range(10, 101, 10)] + [k * m for k in range(125, 501, 25)]
-              + [k * m for k in range(550, 1001, 50)] + [k * m for k in range(1500, 20_001, 500)])
+              + [k * m for k in range(550, 1001, 50)] + [k * m for k in range(1250, 3000, 250)]
+              + [k * m for k in range(3000, 20_001, 500)])
     max_steps = int(20e9 // TPS)
     budgets = {int(b // TPS) for b in (7e9, 15e9)}
     expected = ({0, max_steps} | set(EARLY_STEPS) | budgets
                 | {math.ceil(t / TPS) for t in tokens if t not in (7e9, 15e9, 20e9)})
     dense = plan_for("gpt2", "124M", "dense")
-    assert set(dense) == expected and len(dense) == 83
+    assert set(dense) == expected and len(dense) == 87
 
 
 @pytest.mark.parametrize("arch", ARCHS)
@@ -88,5 +89,5 @@ def test_counts():
     counts = {s: len(plan_for("gpt2", s, "dense")) for s in ("124M", "350M", "760M", "1.3B")}
     primaries = {s: sum(k == "primary" for k in plan_for("gpt2", s, "dense").values())
                  for s in ("124M", "350M", "760M", "1.3B")}
-    assert counts == {"124M": 83, "350M": 57, "760M": 73, "1.3B": 95}, counts
+    assert counts == {"124M": 87, "350M": 61, "760M": 77, "1.3B": 99}, counts
     assert primaries == {"124M": 11, "350M": 8, "760M": 10, "1.3B": 12}, primaries

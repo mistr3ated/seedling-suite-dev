@@ -30,7 +30,8 @@ MEASURED_124M = {"gpt2": (29.6, 65.74, "A100 80GB"), "llama": (31.5, 70.03, "A10
                  "llama-deep": (40.9, 90.75, "A100 80GB"), "moe": (27.1, 122.0, "H100 SXM"),
                  "mamba": (38.09, 168.38, "H100 SXM")}
 TPS = 262_144
-NEW_SEEDS = (2012,)
+NEW_SEEDS = (2012, 2015, 2026)
+NOT_GPU_TESTED = (2026,)
 MODULES = ("config", "forward_pass", "generation", "optimization", "tokenization", "training", "plots")
 
 
@@ -113,6 +114,9 @@ def add_smoke_results(rows, date):
     verdict = runpy.run_path(str(root / "build_report.py"))["verdict"]
     for row in rows:
         files = list((root / date).glob(f"*/{row['name']}.json"))
+        if not files and row["seeds"]["init_seed"] in NOT_GPU_TESTED:
+            row["smoke_test"], row["smoke_result"] = "", None
+            continue
         if len(files) != 1:
             raise ValueError(f"Expected one GPU result for {row['name']}")
         path = files[0]

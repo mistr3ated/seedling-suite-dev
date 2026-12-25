@@ -5,7 +5,7 @@
 - Parameters: 765,541,744 (all trainable)
 - Training: 15B tokens, 57,220 steps of 262,144 tokens, peak learning rate 0.00025, micro-batch 8 (memory only; does not change training)
 - Seeds: init 1974, data 1974, train 1974, sample 1974 (roles in seeding.py)
-- Kept copies: 10 primary (float32) + 63 dense (bfloat16); steps in ../../protocols/manifest.json
+- Kept copies: 10 primary (float32) + 67 dense (bfloat16); steps in ../../protocols/manifest.json
 - Estimates: 174.6 h, $772. theoretical: measured seedling-124m-mamba run (38.09 h on H100 SXM) scaled by active parameters x tokens.
 - Smoke test: [Passed](../../smoke-tests/2026-12-20/h100/seedling-760m-mamba-seed1974.json)
 - Full training: **Planned**

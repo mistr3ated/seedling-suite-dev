@@ -107,7 +107,7 @@ def main(root):
         ):
             raise ValueError(f"Incomplete run in {f}")
         data.append(r)
-    if sorted(r["id"] for r in data) != sorted(manifest):
+    if sorted(r["id"] for r in data) != sorted(k for k, v in manifest.items() if v.get("smoke_result")):
         raise ValueError("Missing or duplicate protocol results")
     names = dict(zip(ORDER, ["GPT-2", "Llama", "Llama Deep", "MoE", "Mamba"]))
     data.sort(
@@ -119,7 +119,7 @@ def main(root):
         sum(r["kind"] == k for r in data)
         for k in ("legacy-reproduction", "init-seed-replicate", "scaled")
     ]
-    if counts != [5, 5, 15]:
+    if counts != [5, 10, 15]:
         raise ValueError("Unexpected validation design")
     largest = max((r for r in data if r["architecture"] == "moe"), key=lambda r: r["params_total"])
     peak = largest["checks"]["main"]["peak_gpu_mib"] / 1024
@@ -145,15 +145,15 @@ def main(root):
         lines.append("")
 
     para(
-        "Twenty full training runs are planned. The five original models are already trained and serve as controls for the revised training code."
+        "Thirty configurations were tested on GPUs. The five original models are already trained and serve as controls for the revised training code."
     )
     table(
-        ["Purpose", "Passed", "Full runs planned"],
+        ["Purpose", "Passed"],
         [
-            ["Original model reproduction checks", "5 / 5", 0],
-            ["New starting seed at 124M (2012)", "5 / 5", 5],
-            ["Larger models (350M, 760M and 1.3B)", "15 / 15", 15],
-            ["Total", "25 / 25", 20],
+            ["Original model reproduction checks", "5 / 5"],
+            ["New starting seeds at 124M (2012 and 2015)", "10 / 10"],
+            ["Larger models (350M, 760M and 1.3B)", "15 / 15"],
+            ["Total", "30 / 30"],
         ],
     )
     para(
@@ -193,11 +193,11 @@ def main(root):
     para(
         "Initial match counts consecutive steps from the start with an absolute loss difference of at most 0.0001. The maximum difference covers all 250 steps. No full reruns are budgeted for these models."
     )
-    heading("2. Twenty new training runs")
+    heading("2. Twenty-five new configurations")
     hours = sum(r["projected_full_run"]["hours"] for r in new)
     cost = sum(r["projected_full_run"]["cost_usd"] for r in new)
     para(
-        f"Estimated total for the {len(new)} runs is {hours:,.0f} GPU-hours and USD {cost:,.0f}. These projections use median throughput after the first 20 steps and the GPU rates below. Actual costs may vary. Each new configuration completed a 100-step main test."
+        f"Estimated total for these {len(new)} configurations is {hours:,.0f} GPU-hours and USD {cost:,.0f}. These projections use median throughput after the first 20 steps and the GPU rates below. Actual costs may vary. Each new configuration completed a 100-step main test."
     )
     para(
         "MoE sizes refer to active parameters. Model identifiers give both total and active sizes. Peak memory is measured during the main test."

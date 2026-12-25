@@ -5,7 +5,7 @@
 - Parameters: 4,205,545,472 total, 1,317,767,168 active per token (all trainable)
 - Training: 26B tokens, 99,182 steps of 262,144 tokens, peak learning rate 0.0002, micro-batch 2 (memory only; does not change training)
 - Seeds: init 1974, data 1974, train 1974, sample 1974 (roles in seeding.py)
-- Kept copies: 12 primary (float32) + 83 dense (bfloat16); steps in ../../protocols/manifest.json
+- Kept copies: 12 primary (float32) + 87 dense (bfloat16); steps in ../../protocols/manifest.json
 - Estimates: 371.9 h, $1,674. theoretical: measured seedling-326m-a124m-moe run (27.1 h on H100 SXM) scaled by active parameters x tokens.
 - Smoke test: [Passed](../../smoke-tests/2026-12-20/h200/seedling-4.2b-a1.3b-moe-seed1974.json)
 - Full training: **Planned**

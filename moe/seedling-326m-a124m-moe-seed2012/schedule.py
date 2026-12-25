@@ -11,9 +11,9 @@
 #            plus, for larger sizes, the exact steps where the smaller sizes stop (7B, 15B, 20B).
 #            Always saved in float32, so they compare exactly with the original suite.
 #   dense    extra copies for developmental analysis: steps 1, 2, 4 ... 128 (the first 33M tokens), then
-#            every 10M to 100M, every 25M to 500M, every 50M to 1B and every 500M to the end. Weights only,
+#            every 10M to 100M, every 25M to 500M, every 50M to 1B, every 250M to 3B and every 500M to the end. Weights only,
 #            in the dtype set per size (float32 at 124M, bfloat16 from 350M up).
-# At 124M this is 83 saves (75 + the 8 early steps), including all 11 of the original schedule.
+# At 124M this is 87 saves (79 + the 8 early steps), including all 11 of the original schedule.
 
 import math
 
@@ -48,7 +48,8 @@ def dense_grid_tokens(max_tokens):
     grid = [k * m for k in range(10, 101, 10)]
     grid += [k * m for k in range(125, 501, 25)]
     grid += [k * m for k in range(550, 1001, 50)]
-    grid += [k * m for k in range(1500, int(max_tokens // m), 500)]
+    grid += [k * m for k in range(1250, 3000, 250)]
+    grid += [k * m for k in range(3000, int(max_tokens // m), 500)]
     # the budgets themselves are kept at their exact (rounded-down) steps as primary copies
     return [t for t in grid if t not in SUITE_BUDGETS and t < max_tokens]
 

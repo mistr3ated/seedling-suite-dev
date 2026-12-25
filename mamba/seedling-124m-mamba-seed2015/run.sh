@@ -1,0 +1,7 @@
+#!/bin/bash
+# seedling-124m-mamba-seed2015: see PROTOCOL.md. Run on the GPU machine:
+#     RATE=<price per hour> DATA=<folder with train.bin, val.bin, tokenizer/> bash run.sh
+# Add --resume to continue after an interruption.
+set -euo pipefail
+cd "$(dirname "$0")"
+python -u training.py --size small --schedule dense --init-seed 2015 --data-seed 1974 --train-seed 1974 --sample-seed 1974 --data-dir "${DATA:-/root/data}" --out-dir /root/runs/seedling-124m-mamba-seed2015 --protocol seedling-124m-mamba-seed2015 --gpu-cost "${RATE:?set RATE to the hourly GPU price}" "$@"

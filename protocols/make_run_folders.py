@@ -6,7 +6,7 @@
 #
 # For every new protocol in protocols/manifest.json this writes a folder with its own full copy of that model's
 # code, made from the model's shared code (gpt2/code/, llama/code/, ...):
-#     <model>/seedling-124m-<model>-seed2012/   new starting-weight seed at 124M
+#     <model>/seedling-124m-<model>-seed2012/, ...-seed2015/, ...-seed2026/   new starting-weight seeds at 124M
 #     <model>/seedling-350m-<model>-seed1974/, -760m-, -1.3b-     the larger sizes (MoE names give total and active size)
 # (<model>/code/ is the shared code they are made from.)
 # Each folder runs on its own (copy it to a GPU machine and run run.sh). Its files are the shared files with
@@ -89,7 +89,8 @@ def write_protocol(r):
         f"steps in {'../' * len(Path(r['folder']).parts)}protocols/manifest.json",
         f"- Estimates: {r['train_hours_estimate']:,} h, "
         f"${r['cost_usd_estimate']:,}. {r['estimate_basis']}.",
-        f"- Smoke test: " + (f"[{r['smoke_test']}](../../{r['smoke_result']})" if r["smoke_result"] else r["smoke_test"]),
+        *([f"- Smoke test: " + (f"[{r['smoke_test']}](../../{r['smoke_result']})" if r["smoke_result"] else r["smoke_test"])]
+          if r["smoke_test"] else []),
         f"- Full training: **{r['full_training']}**", "",
         "Checks passed:", *[f"- {c}" for c in r["checks"]], "",
         *(["GPU requirements:", *[f"- {c}" for c in r["requirements"]], ""] if r["requirements"] else []),

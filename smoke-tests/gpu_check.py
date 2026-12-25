@@ -8,7 +8,7 @@
 #
 # For each folder (a run folder, or <model>/code for the reproduction of the original run):
 #   1. starting weights: two builds from the protocol's seed are identical; at 124M they are compared with the
-#      archived untrained model of the original run (identical for seed 1974, different for 2012)
+#      archived untrained model of the original run (identical for seed 1974, different for 2012 and 2015)
 #   2. main run: the folder's own launch command (run.sh, or the protocol's command for <model>/code) for a
 #      few hundred steps: memory, speed, finite falling loss, kept copies at the right steps and dtypes;
 #      at 124M the training losses are compared step by step with the original run

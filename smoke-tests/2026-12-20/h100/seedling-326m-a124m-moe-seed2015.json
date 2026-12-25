@@ -1,0 +1,122 @@
+{
+ "protocol": "seedling-326m-a124m-moe-seed2015",
+ "folder": "moe/seedling-326m-a124m-moe-seed2015",
+ "kind": "init-seed-replicate",
+ "architecture": "moe",
+ "size": "small",
+ "seeds": {
+  "init_seed": 2015,
+  "data_seed": 1974,
+  "train_seed": 1974,
+  "sample_seed": 1974
+ },
+ "params_total": 326560512,
+ "params_active": 124840704,
+ "micro_batch": 16,
+ "steps_checked": 100,
+ "checks": {
+  "weights": {
+   "repeat_identical": true,
+   "params": 326560512,
+   "archived_max_diff": 0.16481827199459076
+  },
+  "main": {
+   "returncode": 0,
+   "seconds": 172.2,
+   "peak_gpu_mib": 26227,
+   "oom": false,
+   "steps_run": 100,
+   "tokens_per_s_median": 205766,
+   "loss_first10": 10.3246,
+   "loss_last10": 6.497,
+   "all_finite": true,
+   "run_json_seeds": {
+    "init_seed": 2015,
+    "data_seed": 1974,
+    "train_seed": 1974,
+    "sample_seed": 1974,
+    "schedule": "dense"
+   },
+   "kept_steps": [
+    0,
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    39,
+    64,
+    96
+   ],
+   "kept_kinds": {
+    "0": "primary",
+    "1": "dense",
+    "2": "dense",
+    "4": "dense",
+    "8": "dense",
+    "16": "dense",
+    "32": "dense",
+    "39": "primary",
+    "64": "dense",
+    "96": "dense"
+   },
+   "kept_match_plan": true,
+   "kept_dtypes_ok": true,
+   "vs_original": {
+    "max_abs_diff": 0.08415,
+    "first_step_diff_over_1e-4": 1,
+    "step1": [
+     10.95459,
+     10.97236
+    ],
+    "step100": [
+     6.40523,
+     6.40428
+    ]
+   }
+  },
+  "load": {
+   "step": 64,
+   "kind": "dense",
+   "ok": true,
+   "text": "RESULT '/ in thebe and I on the'",
+   "error": ""
+  },
+  "repeat": {
+   "returncode": 0,
+   "seconds": 108.6,
+   "peak_gpu_mib": 26227,
+   "oom": false,
+   "max_abs_diff_vs_main_1_40": 0.01053,
+   "identical": false
+  },
+  "resume": {
+   "returncode": [
+    0,
+    0
+   ],
+   "last_step": 40,
+   "resumed": true,
+   "max_abs_diff_vs_repeat_21_40": 0.01301,
+   "identical_21_40": false
+  }
+ },
+ "environment": {
+  "gpu": "NVIDIA H100 80GB HBM3",
+  "gpu_memory_gb": 85,
+  "torch": "2.8.0+cu129",
+  "cuda": "12.9",
+  "python": "3.12.3",
+  "price_per_hour": 4.42,
+  "train_bin": "80002429560:f1c524cd81419e70f80c9fab8b74684c",
+  "train_bin_matches_original": true
+ },
+ "check_minutes": 7.0,
+ "projected_full_run": {
+  "hours": 27.0,
+  "days": 1.1,
+  "cost_usd": 119,
+  "gpu": "NVIDIA H100 80GB HBM3"
+ }
+}
