@@ -15,10 +15,14 @@
 #    from latest.pt, up to 3 attempts
 # 6. meanwhile pod/upload.py converts, uploads and verifies every kept copy, then deletes it from the pod
 # 7. when training ends: best, latest.pt and the run files; then UPLOAD_DONE is written and, if
-#    STOP_WHEN_DONE=1 (default) and runpodctl is available, the pod stops itself
+#    STOP_WHEN_DONE=1 (default), the pod stops itself
 set -euo pipefail
 : "${PROTOCOL:?set PROTOCOL}" "${RATE:?set RATE to the hourly GPU price}" "${HF_TOKEN:?set HF_TOKEN}"
 export HF_TOKEN
+# an SSH session lacks the pod's own variables (RUNPOD_POD_ID, RUNPOD_API_KEY), needed to stop the pod
+while IFS= read -r -d '' kv; do
+    case "$kv" in RUNPOD_POD_ID=*|RUNPOD_API_KEY=*) name="${kv%%=*}"; [ -n "${!name:-}" ] || export "$kv";; esac
+done < /proc/1/environ 2> /dev/null || true
 SUITE="$(cd "$(dirname "$0")/.." && pwd)"
 FOLDER="$(ls -d "$SUITE"/*/"$PROTOCOL")"
 DATA="${DATA:-/root/data}"
@@ -28,15 +32,23 @@ exec > >(tee -a "$OUT/logs/start.log") 2>&1            # the setup log goes up w
 export SUITE_COMMIT="$(git -C "$SUITE" rev-parse HEAD 2>/dev/null || true)"
 say() { echo "$(date '+%F %T') $*"; }
 # a failure before training starts has nothing to save: stop the pod so an idle GPU is not billed
-stop_pod() { if [ "${STOP_WHEN_DONE:-1}" = 1 ] && command -v runpodctl > /dev/null && [ -n "${RUNPOD_POD_ID:-}" ]; then
-    say "stopping the pod"; runpodctl stop pod "$RUNPOD_POD_ID"; fi; }
+# (REST API v2 with the pod's own key, as Runpod documents; runpodctl as a fallback)
+stop_pod() { if [ "${STOP_WHEN_DONE:-1}" = 1 ] && [ -n "${RUNPOD_POD_ID:-}" ]; then
+    say "stopping the pod"
+    curl -sf -X POST "https://api.runpod.io/v2/pods/$RUNPOD_POD_ID/action" -H "Authorization: Bearer ${RUNPOD_API_KEY:-}" \
+        -H "Content-Type: application/json" -d '{"action": "stop"}' > /dev/null \
+        || runpodctl stop pod "$RUNPOD_POD_ID" || say "could not stop the pod; stop it from the console"; fi; }
 trap 'say "setup failed"; stop_pod' ERR
 
 say "protocol $PROTOCOL in $FOLDER, data $DATA, output $OUT"
 pip_install() { pip install -q "$@" || pip install -q --break-system-packages "$@"; }
 pip_install -r "$FOLDER/requirements.txt" "tokenizers<1" "transformers>=5.12,<6" safetensors hf_xet huggingface_hub
 
-read -r quota period < /sys/fs/cgroup/cpu.max || quota=max
+read -r quota period 2> /dev/null < /sys/fs/cgroup/cpu.max || quota=max
+if [ "$quota" = "max" ] && [ -r /sys/fs/cgroup/cpu/cpu.cfs_quota_us ]; then   # cgroup v1 hosts
+    quota=$(cat /sys/fs/cgroup/cpu/cpu.cfs_quota_us); period=$(cat /sys/fs/cgroup/cpu/cpu.cfs_period_us)
+    [ "$quota" -gt 0 ] || quota=max
+fi
 if [ "$quota" != "max" ]; then export OMP_NUM_THREADS=$(( quota / period )); else export OMP_NUM_THREADS=$(nproc); fi
 say "OMP_NUM_THREADS=$OMP_NUM_THREADS"
 
