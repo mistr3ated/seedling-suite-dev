@@ -3,7 +3,7 @@
 ## Overview
 
 Protocols, smoke tests and documentation for extending the Seedling suite to larger sizes (350M, 760M, 1.3B). The 124M
-starting-weight seeds (2012, 2015, 2026) were trained in December 2026 and their code is in the book repository. The protocols
+starting-weight seeds (2012, 2015, 2026) were trained in December 2026 and their code is in the [book repository](https://github.com/mistr3ated/ai-psychometrics). The protocols
 describe full training runs. Short GPU tests check training, checkpointing and recovery.
 
 The experimental manifest (every protocol, its parameters, seeds, checkpoint plan, launch command, cost
