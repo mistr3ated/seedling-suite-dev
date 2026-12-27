@@ -100,7 +100,7 @@ Copy the run's folder (for example `gpt2/seedling-350m-gpt2-seed1974/`) to a GPU
         --sample-seed 1974 --data-dir /root/data --out-dir /root/runs/seedling-350m-gpt2-seed1974 \
         --protocol seedling-350m-gpt2-seed1974 --gpu-cost RATE
 
-**On a RunPod pod:** `pod/start.sh` does everything for one protocol: installs the requirements, downloads and checks the token stream, trains (resuming after an interruption) and uploads every kept copy to Hugging Face as it is saved, checking each upload before deleting the local copy. See the comments at the top of the script.
+**On any Linux GPU machine:** `pod/start.sh` does everything for one protocol: installs the requirements, downloads and checks the token stream, trains (resuming after an interruption) and uploads every kept copy to Hugging Face as it is saved, checking each upload before deleting the local copy. See the comments at the top of the script.
 
 Mamba on a GPU uses the Triton SSD kernel from `mamba_ssm` v2.2.6 (state-spaces/mamba, Apache-2.0): `pip install mamba-ssm==2.2.6`. Without it, Mamba runs on the slower plain-PyTorch `ssd()`.
 

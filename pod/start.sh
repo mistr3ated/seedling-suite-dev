@@ -1,5 +1,5 @@
 #!/bin/bash
-# Seedling suite (development) — run one protocol on a RunPod GPU pod, from setup to verified upload
+# Seedling suite (development) — run one protocol on a Linux GPU machine, from setup to verified upload
 # Released under the MIT License (see LICENSE).
 # Guenole, N. (2025). Psychometrics.ai: Transforming Behavioral Science with Machine Learning. https://psychometrics.ai.
 #
@@ -8,14 +8,14 @@
 #         nohup bash /root/suite-dev/pod/start.sh > /root/start.log 2>&1 &
 #
 # 1. installs the run folder's requirements (tokenizers < 1, transformers for the conversion check)
-# 2. sets OMP_NUM_THREADS to the container's CPU quota (pods report more CPUs than they may use)
+# 2. sets OMP_NUM_THREADS to the CPU quota (containers can report more CPUs than they may use)
 # 3. downloads and checks the token stream (pod/get_data.py) into DATA (default /root/data)
 # 4. Mamba only: the Triton SSD kernels (state-spaces/mamba v2.2.6, Apache-2.0) beside the code
 # 5. trains with run.sh into OUT (default /workspace/runs/<protocol>); after an interruption it resumes
 #    from latest.pt, up to 3 attempts
 # 6. meanwhile pod/upload.py converts, uploads and verifies every kept copy, then deletes it from the pod
 # 7. when training ends: best, latest.pt and the run files; then UPLOAD_DONE is written and, if
-#    STOP_WHEN_DONE=1 (default), the pod stops itself
+#    STOP_WHEN_DONE=1 (default) on a RunPod pod, the pod stops itself; elsewhere it does nothing more
 set -euo pipefail
 : "${PROTOCOL:?set PROTOCOL}" "${RATE:?set RATE to the hourly GPU price}" "${HF_TOKEN:?set HF_TOKEN}"
 export HF_TOKEN
