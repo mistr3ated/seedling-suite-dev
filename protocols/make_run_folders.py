@@ -100,7 +100,7 @@ def write_protocol(r):
 
 def main():
     manifest = json.load(open(SUITE / "protocols" / "manifest.json"))
-    made = [r for r in manifest["protocols"] if r["kind"] != "legacy-reproduction"]
+    made = [r for r in manifest["protocols"] if r["kind"] != "legacy-reproduction" and r["full_training"] != "Completed"]
     for r in made:
         make(r)
     print(f"{len(made)} run folders written")

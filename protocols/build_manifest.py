@@ -21,6 +21,7 @@ sys.path.insert(0, str(SUITE / "common"))
 from schedule import keep_plan      # noqa: E402
 from seeding import SEED_ROLES      # noqa: E402
 
+BOOK = "https://github.com/mistr3ated/ai-psychometrics/tree/main/part2-how-llms-learn/seedling"
 ARCHS = ("gpt2", "llama", "llama-deep", "moe", "mamba")
 LEGACY_SIZE = {"gpt2": "124M", "llama": "small", "llama-deep": "small", "moe": "small", "mamba": "small"}
 LEGACY_NAME = {"gpt2": "seedling-124m-gpt2", "llama": "seedling-124m-llama", "llama-deep": "seedling-124m-llama-deep",
@@ -88,9 +89,14 @@ def protocol(arch, config, fp, size_name, init_seed, schedule, kind, validation)
         folder = f"{arch}/{name}"
     else:
         folder = f"{arch}/code"             # the shared code reproduces the original run
+    done = name in validation["completed_training"]
+    if done and kind == "init-seed-replicate":   # trained: the run folder now lives in the book repository
+        folder = f"{BOOK}/{arch}/{name}"
     training = (f"python -u training.py --size {size_name} --schedule {schedule} {seed_args} "
                 f"--data-dir /root/data --out-dir /root/runs/{name} --protocol {name} --gpu-cost RATE")
     command = f"cd suite-dev/{folder} && " + ("RATE=<price per hour> bash run.sh" if not folder.endswith("/code") else training)
+    if folder.startswith(BOOK):
+        command = f"cd ai-psychometrics/part2-how-llms-learn/seedling/{arch}/{name} && RATE=<price per hour> bash run.sh"
     extra = validation.get("protocols", {}).get(name, {})
     return {
         "name": name, "kind": kind, "architecture": arch, "size": size_name,
@@ -104,7 +110,7 @@ def protocol(arch, config, fp, size_name, init_seed, schedule, kind, validation)
         "estimate_basis": f"theoretical: measured {LEGACY_NAME[arch]} run ({hours_124} h on {gpu}) scaled by "
                           f"active parameters x tokens",
         "folder": folder, "training_command": training, "launch": command,
-        "full_training": "Completed" if name in validation["completed_training"] else "Planned",
+        "full_training": "Completed" if done else "Planned",
         "checks": validation["default"][kind]["checks"], "requirements": extra.get("requirements", []),
     }
 
@@ -152,7 +158,8 @@ def main():
     lines = ["# Seedling suite — experimental manifest", "",
              f"**{len(out) - len(new)} models have completed full training. {len(new)} additional runs are planned.** "
              f"{passed} of {tested} GPU-tested configurations passed [GPU smoke testing](smoke-tests/README.md).", "",
-             "Completed refers to the original models trained with seed 1974. The reproduction checks "
+             "Completed refers to the original models trained with seed 1974 and the 124M starting-weight seeds 2012, 2015 "
+             "and 2026, whose run folders are now in the book repository (ai-psychometrics). The reproduction checks "
              "repeated the first 250 training steps. Each smoke-test result links to its GPU record.", "",
              "Parameter counts and checkpoint plans come from the model code. Cost estimates "
              "scale from the original 124M runs. The smoke-test report gives separate projections based on GPU throughput.", "",

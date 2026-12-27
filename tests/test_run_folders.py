@@ -14,18 +14,26 @@ import torch
 from conftest import SUITE, train
 
 MANIFEST = json.load(open(SUITE / "protocols" / "manifest.json"))["protocols"]
-RUNS = [r for r in MANIFEST if r["kind"] != "legacy-reproduction"]
+RUNS = [r for r in MANIFEST if r["kind"] != "legacy-reproduction" and r["full_training"] != "Completed"]
+DONE = [r for r in MANIFEST if r["kind"] == "init-seed-replicate" and r["full_training"] == "Completed"]
 SAME = ("forward_pass.py", "generation.py", "optimization.py", "tokenization.py", "plots.py", "requirements.txt",
         "convert_to_hf.py", "data/tokenizer/vocab.json", "data/tokenizer/merges.txt")
 
 
 def test_every_protocol_has_its_folder():
-    assert len(RUNS) == 30
+    assert len(RUNS) == 15
     folders = sorted(r["folder"] for r in RUNS)
-    assert len(set(folders)) == 30
+    assert len(set(folders)) == 15
     assert all(f.split("/")[1] == r["name"] and r["name"].startswith("seedling-") for f, r in zip(folders, sorted(RUNS, key=lambda r: r["folder"])))
-    assert sum(f.endswith(("-seed2012", "-seed2015", "-seed2026")) and "124m" in f for f in folders) == 15
-    assert sum(f.endswith("-seed1974") for f in folders) == 15
+    assert all(f.endswith("-seed1974") for f in folders)
+
+
+def test_trained_seed_runs_moved_to_the_book_repository():
+    """The 15 trained 124M seed runs (2012, 2015, 2026) are in ai-psychometrics, no longer here."""
+    assert len(DONE) == 15
+    for r in DONE:
+        assert r["folder"].startswith("https://github.com/mistr3ated/ai-psychometrics/") and r["folder"].endswith(r["name"])
+        assert not (SUITE / r["architecture"] / r["name"]).exists()
 
 
 @pytest.mark.parametrize("r", RUNS, ids=[r["name"] for r in RUNS])

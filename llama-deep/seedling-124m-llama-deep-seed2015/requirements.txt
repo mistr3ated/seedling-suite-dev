@@ -1,7 +1,0 @@
-torch>=2.3
-numpy
-tokenizers
-huggingface_hub
-pyarrow
-tqdm
-matplotlib

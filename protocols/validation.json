@@ -73,7 +73,22 @@
   "seedling-124m-llama-legacy-reproduction",
   "seedling-124m-llama-deep-legacy-reproduction",
   "seedling-326m-a124m-moe-legacy-reproduction",
-  "seedling-124m-mamba-legacy-reproduction"
+  "seedling-124m-mamba-legacy-reproduction",
+  "seedling-124m-gpt2-seed2012",
+  "seedling-124m-gpt2-seed2015",
+  "seedling-124m-gpt2-seed2026",
+  "seedling-124m-llama-seed2012",
+  "seedling-124m-llama-seed2015",
+  "seedling-124m-llama-seed2026",
+  "seedling-124m-llama-deep-seed2012",
+  "seedling-124m-llama-deep-seed2015",
+  "seedling-124m-llama-deep-seed2026",
+  "seedling-326m-a124m-moe-seed2012",
+  "seedling-326m-a124m-moe-seed2015",
+  "seedling-326m-a124m-moe-seed2026",
+  "seedling-124m-mamba-seed2012",
+  "seedling-124m-mamba-seed2015",
+  "seedling-124m-mamba-seed2026"
  ],
  "smoke_test_date": "2026-12-20"
 }

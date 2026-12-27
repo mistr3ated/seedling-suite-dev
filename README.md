@@ -2,19 +2,18 @@
 
 ## Overview
 
-Protocols, smoke tests and documentation for extending the Seedling suite: larger sizes (350M, 760M, 1.3B),
-denser checkpoints and new starting-weight seeds (2012, 2015, 2026). The protocols describe full training runs. Short GPU tests check training, checkpointing and recovery.
-
-Protocols revised 24 Dec 2026, before any training: checkpoints every 10M tokens to 100M (was 10M, 30M, then every 25M).
+Protocols, smoke tests and documentation for extending the Seedling suite to larger sizes (350M, 760M, 1.3B). The 124M
+starting-weight seeds (2012, 2015, 2026) were trained in December 2026 and their code is in the book repository. The protocols
+describe full training runs. Short GPU tests check training, checkpointing and recovery.
 
 The experimental manifest (every protocol, its parameters, seeds, checkpoint plan, launch command, cost
 estimates and validation status) is in [MANIFEST.md](MANIFEST.md) and `protocols/manifest.json`.
 
-## Benchmark results of the original models
+## Benchmark results
 
-These are the results so far for the models already trained (the five 124M models, seed 1974). This repository contains smoke-tested protocols for larger model sizes of each architecture.
+The five 124M models, each trained from four starting-weight seeds, against six open models. This repository contains smoke-tested protocols for larger model sizes of each architecture.
 
-![The five original Seedling models and six open models on standard benchmarks](figures/seedling_suite_model_comparison.png)
+![The Seedling suite (five architectures, four seeds each) and six open models on standard benchmarks](figures/seedling_suite_model_comparison.png)
 
 ## Runs
 
@@ -23,28 +22,27 @@ Each of the five models (gpt2, llama, llama-deep, moe, mamba) has the same runs:
 | Size | Seeds | Status |
 |---|---|---|
 | 124M | 1974 | Trained: the original Seedling runs (not in this repository) |
-| 124M | 2012, 2015, 2026 | New: starting weights change, data order stays 1974 |
+| 124M | 2012, 2015, 2026 | Trained December 2026: starting weights change, data order stays 1974. Run folders moved to the [book repository](https://github.com/mistr3ated/ai-psychometrics/tree/main/part2-how-llms-learn/seedling) |
 | 350M, 760M, 1.3B | 1974 | New: one run per size |
 
-That is 30 new runs (6 per model) alongside the 5 originals. Seed 1974 is used by 20 runs in all: the 5
-originals and the 15 at the larger sizes. Each model has four seeds at 124M (1974, 2012, 2015, 2026) and one at each larger size.
-`../gpt2-seed2012` holds code only, so `seedling-124m-gpt2-seed2012` is a new run.
+That is 30 runs (6 per model) alongside the 5 originals: 15 seed runs at 124M, now trained, and 15 at the larger sizes, planned.
+Each model has four seeds at 124M (1974, 2012, 2015, 2026) and one at each larger size.
 
 ## GPU smoke tests for scaling
 
-Five checks compare the revised training code with the original models. The other 25 cover planned training runs across five architectures (run 20 Dec 2026).
+Five checks compare the revised training code with the original models (124M, seed 1974). The other 15 cover the planned larger runs (run 20 Dec 2026).
 
-| Architecture | 124M (Seed 1) | 124M (Seed 2) | 124M (Seed 3) | 350M | 760M | 1.3B |
-|---|---|---|---|---|---|---|
-| GPT-2 | Pass | Pass | Pass | Pass | Pass | Pass |
-| Llama | Pass | Pass | Pass | Pass | Pass | Pass |
-| Llama Deep | Pass | Pass | Pass | Pass | Pass | Pass |
-| MoE | Pass | Pass | Pass | Pass | Pass | Pass |
-| Mamba | Pass | Pass | Pass | Pass | Pass | Pass |
+| Architecture | 124M reproduction | 350M | 760M | 1.3B |
+|---|---|---|---|---|
+| GPT-2 | Pass | Pass | Pass | Pass |
+| Llama | Pass | Pass | Pass | Pass |
+| Llama Deep | Pass | Pass | Pass | Pass |
+| MoE | Pass | Pass | Pass | Pass |
+| Mamba | Pass | Pass | Pass | Pass |
 
-For the 124M models, Seed 1 = 1974, Seed 2 = 2012 and Seed 3 = 2015. All larger models use 1974.
+All larger models use seed 1974.
 
-The 124M models trained with Seed 1 serve as reproduction controls. MoE sizes refer to active parameters.
+MoE sizes refer to active parameters.
 
 The largest MoE (4.2B total, 1.3B active parameters) required the H200, with peak memory of 95 GiB.
 
@@ -54,8 +52,7 @@ The largest MoE (4.2B total, 1.3B active parameters) required the H200, with pea
 
 | Folder | Contents |
 |---|---|
-| `gpt2/`, `llama/`, `llama-deep/`, `moe/`, `mamba/` | One folder per model. Each holds that model's five runs, named as the models will be (MoE names give total and active size, e.g. `seedling-1.1b-a351m-moe-seed1974`), and its shared code: |
-| `<model>/seedling-124m-<model>-seed2012/`, `…-seed2015/`, `…-seed2026/` | **One self-contained folder per run**: the new starting-weight seeds at 124M (data order 1974). |
+| `gpt2/`, `llama/`, `llama-deep/`, `moe/`, `mamba/` | One folder per model. Each holds that model's planned runs, named as the models will be (MoE names give total and active size, e.g. `seedling-1.1b-a351m-moe-seed1974`), and its shared code: |
 | `<model>/seedling-350m-<model>-seed1974/`, `seedling-760m-…`, `seedling-1.3b-…` | **One self-contained folder per run**: the larger sizes, all with seed 1974 (the original seed) for every role. |
 | | Each run folder has its own full copy of the model's code, `run.sh` (the launch command) and `PROTOCOL.md` (parameters, seeds, checkpoints, estimates, status). They are made by `protocols/make_run_folders.py` from `<model>/code/`; regenerate rather than edit them. A run folder differs from `<model>/code/` only in `seeding.py`/`schedule.py` sitting beside `training.py` and in `config.py`'s default seed and schedule (tested). |
 | `<model>/code/` | The model's shared code: the source of its run folders and, with all seeds at 1974 and `--schedule legacy`, a reproduction of the original run. `forward_pass.py`, `generation.py`, `optimization.py`, `tokenization.py`, `plots.py`, `requirements.txt` and the tokenizer are copies of the originals, identical apart from the licence line at the top. `config.py` and `training.py` are the originals with the changes listed below. |
@@ -87,7 +84,7 @@ Shapes, peak learning rates and token budgets follow GPT-3 Medium, Large and XL 
 
 | Architecture | Rule | 350M / 760M / 1.3B (total parameters) |
 |---|---|---|
-| gpt2 | GPT-3 shapes (24 layers; 1,024 / 1,536 / 2,048 wide; 16 heads) | 354.9M / 758.8M / 1,313.7M |
+| gpt2 | GPT-2 design at GPT-3 Medium/Large/XL sizes (24 layers; 1,024 / 1,536 / 2,048 wide; 16 heads) | 354.9M / 758.8M / 1,313.7M |
 | llama | GPT-2 shape, 4 key/value heads, SwiGLU width closest to the GPT-2 size | 350.4M / 756.8M / 1,317.4M |
 | llama-deep | Width 3/4 of GPT-3, 64-dim heads, 3 query heads per KV head, depth closest to the GPT-2 size (50 / 50 / 49 layers) | 353.3M / 765.9M / 1,310.5M |
 | moe | llama shape, 8 experts of half the SwiGLU width, top-2; matched on **active** parameters | 1,058.4M total, 350.6M active / 2,370.9M, 757.1M / 4,205.5M, 1,317.8M |
