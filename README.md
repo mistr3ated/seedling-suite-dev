@@ -11,7 +11,7 @@ estimates and validation status) is in [MANIFEST.md](MANIFEST.md) and `protocols
 
 ## Benchmark results
 
-The five 124M models, each trained from four starting-weight seeds, against six open models. This repository contains smoke-tested protocols for larger model sizes of each architecture.
+The five 124M models, each trained from four starting-weight seeds, against six open models. This repository also contains smoke-tested protocols for larger model sizes of each architecture.
 
 ![The Seedling suite (five architectures, four seeds each) and six open models on standard benchmarks](figures/seedling_suite_model_comparison.png)
 
