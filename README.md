@@ -1,3 +1,5 @@
+<img width="115" height="180" alt="Psychometrics.ai book cover" src="https://github.com/user-attachments/assets/93576aed-66b1-4e62-acfd-c03e72a7e0fb" />
+
 # Seedling suite — development protocols
 
 ## Overview
