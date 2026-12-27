@@ -30,15 +30,15 @@ Each model has four seeds at 124M (1974, 2012, 2015, 2026) and one at each large
 
 ## GPU smoke tests for scaling
 
-Five checks compare the revised training code with the original models (124M, seed 1974). The other 15 cover the planned larger runs (run 20 Dec 2026).
+Fifteen checks cover the planned larger runs (run 20 Dec 2026).
 
-| Architecture | 124M reproduction | 350M | 760M | 1.3B |
-|---|---|---|---|---|
-| GPT-2 | Pass | Pass | Pass | Pass |
-| Llama | Pass | Pass | Pass | Pass |
-| Llama Deep | Pass | Pass | Pass | Pass |
-| MoE | Pass | Pass | Pass | Pass |
-| Mamba | Pass | Pass | Pass | Pass |
+| Architecture | 350M | 760M | 1.3B |
+|---|---|---|---|
+| GPT-2 | Pass | Pass | Pass |
+| Llama | Pass | Pass | Pass |
+| Llama Deep | Pass | Pass | Pass |
+| MoE | Pass | Pass | Pass |
+| Mamba | Pass | Pass | Pass |
 
 All larger models use seed 1974.
 
